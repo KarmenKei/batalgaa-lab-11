@@ -22,7 +22,7 @@ OS name: "mac os x", version: "14.5", arch: "aarch64", family: "mac"
 
 JaCoCo Line Coverage **25/25 (100%)**, Branch Coverage **38/41**. PIT Mutation Coverage **17/63 (27%)**.
 
-![JaCoCo-ийн эхний тайлан](results/images/jacoco-start.png)
+![JaCoCo-ийн эхний тайлан](results/images/jacoco-start.jpg)
 
 Тестүүд бүх мөрийг ажиллуулсан боловч анхны assertion-ууд олон буруу үр дүнг зөвшөөрч байв. Жишээ нь `letterGrade(95)` хоосон мөр буцаасан ч `assertNotNull` амжилттай өнгөрнө. Иймээс мөрийн хамралт 100% байсан ч эхний тестийн багц 46 мутантыг илрүүлээгүй.
 
@@ -74,3 +74,12 @@ JaCoCo Line Coverage **25/25 (100%)**, Branch Coverage **38/41**. PIT Mutation C
 | `scholarship`, 53 (49) | removed conditional - replaced comparison check with true | Тест дутуу | Кредит босгыг арилгавал `(3.4, 11, false)` дээр 70% олгоно. B2 → 50% шаардана. |
 | `scholarship`, 54 (58) | removed conditional - replaced comparison check with true | Тест дутуу | GPA босгыг арилгавал `(2.0, 1, false)` дээр 50% олгоно. B1 → 0% шаардана. |
 | `scholarship`, 52 (39), 53 (51), 54 (60) | replaced int return with 0 | Тест дутуу | `(3.9, 16, false)`, `(3.5, 13, false)`, `(3.1, 5, false)` дээр тус бүр 100, 70, 50-ын оронд 0 буцна. B1 → хувийг яг шалгана. |
+
+## B · Assertion ба зааг утгын тестүүд
+
+| Үе шат | Үүссэн | Илрүүлсэн | Mutation Coverage | Бүтэн PIT гаралт |
+| --- | ---: | ---: | ---: | --- |
+| Эхлэл | 63 | 17 | 27% | [pit-start.txt](results/pit-start.txt) |
+| B1 · Яг утгын assertion | 63 | 45 | 71% | [pit-B1.txt](results/pit-B1.txt) |
+
+B1-д starter-ийн ижил оролтуудыг ашиглаж, үсгэн дүн, GPA, тэтгэлгийн хувийг `assertEquals`-ээр шалгав. Ингэснээр нэмэлт 28 мутант илэрлээ.
